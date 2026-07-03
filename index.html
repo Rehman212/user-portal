@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Portal - Energielabelspecialist Partner Portal</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" id="portalBrandMark">ELS</div>
+        <div>
+          <h1 id="portalBrandName">Energielabelspecialist</h1>
+          <p>B2B Partner Portal</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="active" data-nav="dashboard"><span class="icon">⌂</span>Dashboard</button>
+        <button data-nav="new-request"><span class="icon">＋</span>New Request</button>
+        <button data-nav="registration"><span class="icon">✓</span>Registration Request</button>
+        <button data-nav="requests"><span class="icon">▤</span>Requests</button>
+        <button data-nav="invoices"><span class="icon">€</span>Invoices</button>
+        <button data-nav="profile"><span class="icon">◎</span>Company Profile</button>
+      </nav>
+      <div class="sidebar-footer">
+        <strong>Logged in as GreenKey Makelaars</strong>
+        <span>Partner account · Secure dashboard</span>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-title">
+          <h2>Partner Dashboard</h2>
+          <p>Submit energy label requests, track progress, and manage company details.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="user-pill"><span class="avatar">GK</span>GreenKey Makelaars</span>
+          <button class="btn" id="openNewRequest">Submit New Request</button>
+        </div>
+      </div>
+
+      <section class="section active" data-section="dashboard">
+        <div class="grid stats">
+          <div class="card stat-card"><p class="stat-label">Quotes Awaiting Approval</p><div class="stat-value" id="awaitingQuotes">0</div><span class="stat-note">Action needed</span></div>
+          <div class="card stat-card"><p class="stat-label">Urgent Requests</p><div class="stat-value" id="urgentRequests">0</div><span class="stat-note">Priority handling</span></div>
+          <div class="card stat-card"><p class="stat-label">Active Requests</p><div class="stat-value" id="activeRequests">0</div><span class="stat-note">Currently in progress</span></div>
+          <div class="card stat-card"><p class="stat-label">Completed Requests</p><div class="stat-value" id="completedRequests">0</div><span class="stat-note">Energy labels completed</span></div>
+        </div>
+        <div class="two-col">
+          <div class="card pad">
+            <div class="section-head">
+              <div>
+                <h3>Recent Requests</h3>
+                <p>Latest submissions and their current progress.</p>
+              </div>
+              <button class="btn secondary" data-nav="requests">View All</button>
+            </div>
+            <div id="recentRequests" class="notice-list"></div>
+          </div>
+          <div class="card pad">
+            <div class="section-head">
+              <div>
+                <h3>Notifications</h3>
+                <p>Important portal updates and request alerts.</p>
+              </div>
+            </div>
+            <div class="notice-list">
+              <div class="notice"><span class="dot"></span><div><strong>Inspection scheduled</strong><span>ELS-2026-1048 has an inspection set for 5 Jul 2026 at 10:30.</span></div></div>
+              <div class="notice"><span class="dot"></span><div><strong>Quote waiting</strong><span>ELS-2026-1041 quote has been sent and is awaiting approval.</span></div></div>
+              <div class="notice"><span class="dot"></span><div><strong>Energy label registered</strong><span>ELS-2026-1029 has been registered and is almost complete.</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-section="registration">
+        <div class="card pad">
+          <div class="section-head">
+            <div>
+              <h3>Company Registration Request</h3>
+              <p>Send a partner access request. Admin will review it and create the user account after approval.</p>
+            </div>
+            <span class="status-pill">No login is created until admin approves</span>
+          </div>
+          <form id="registrationForm">
+            <div class="form-grid">
+              <div class="field"><label>Company name</label><input name="company" required placeholder="Company B.V." /></div>
+              <div class="field"><label>Contact person</label><input name="contact" required placeholder="Full name" /></div>
+              <div class="field"><label>Email address</label><input name="email" type="email" required placeholder="partner@example.nl" /></div>
+              <div class="field"><label>Phone number</label><input name="phone" required placeholder="+31..." /></div>
+              <div class="field"><label>Company type</label><select name="companyType"><option>Real estate agency</option><option>Housing corporation</option><option>Property management company</option><option>VvE manager</option><option>Mortgage advisor</option><option>Other business partner</option></select></div>
+              <div class="field"><label>Preferred portal color</label><input name="preferredColor" type="color" value="#1f7a4c" /></div>
+              <div class="field full"><label>Billing information / notes</label><textarea name="billing" rows="4" placeholder="Add billing address, VAT number, expected request volume, or other notes."></textarea></div>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" type="submit">Send Registration Request</button>
+              <button class="btn secondary" type="reset">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" data-section="new-request">
+        <div class="card pad">
+          <div class="section-head">
+            <div>
+              <h3>Submit a New Energy Label Request</h3>
+              <p>Designed for quick submission in one or two minutes.</p>
+            </div>
+            <span class="status-pill">Confirmation is sent immediately after submission</span>
+          </div>
+          <form id="newRequestForm">
+            <div class="section-head"><div><h3>Client Information</h3><p>Who should we contact for this property?</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label>Full name</label><input name="clientName" required placeholder="Client full name" /></div>
+              <div class="field"><label>Phone number</label><input name="phone" required placeholder="+31 6..." /></div>
+              <div class="field full"><label>Email address</label><input name="email" type="email" required placeholder="client@example.nl" /></div>
+            </div>
+            <div class="section-head" style="margin-top:24px"><div><h3>Property Information</h3><p>Address and basic property location details.</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label>Postal code</label><input name="postcode" required placeholder="1017 AB" /></div>
+              <div class="field"><label>House number</label><input name="house" required placeholder="24" /></div>
+              <div class="field"><label>Address addition</label><input name="addition" placeholder="B" /></div>
+              <div class="field"><label>City</label><input name="city" required placeholder="Amsterdam" /></div>
+            </div>
+            <div class="section-head" style="margin-top:24px"><div><h3>Property Details</h3><p>Help us understand the property and request purpose.</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label>Property type</label><select name="propertyType" required><option>Apartment</option><option>Terraced house</option><option>Detached house</option><option>Maisonette</option><option>Commercial property</option><option>Other</option></select></div>
+              <div class="field"><label>Year of construction</label><input name="year" placeholder="If known" /></div>
+              <div class="field"><label>Purpose of request</label><select name="purpose"><option>Sale</option><option>Rental</option><option>Mortgage</option><option>Other</option></select></div>
+              <div class="field"><label>Urgent request</label><select name="urgent"><option>No</option><option>Yes</option></select></div>
+              <div class="field full"><label>Additional notes</label><textarea name="notes" rows="4" placeholder="Add preferred contact time, access notes, special instructions, or other details."></textarea></div>
+              <div class="field full">
+                <label>Document Upload</label>
+                <div class="dropzone">
+                  <strong>Upload floor plans, drawings, invoices, HR++ glass, solar panel, heat pump, boiler, or other documents.</strong>
+                  <span>This preview stores file names only. A production version connects this to secure document storage.</span>
+                  <input id="documents" name="documents[]" type="file" multiple style="margin-top:14px" />
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" type="submit">Submit Request</button>
+              <button class="btn secondary" type="reset">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" data-section="requests">
+        <div class="card pad">
+          <div class="section-head">
+            <div>
+              <h3>Request Overview</h3>
+              <p>Search, filter, and open every submitted request.</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input id="requestSearch" class="grow" placeholder="Search client, address, request ID..." />
+            <select id="requestStatusFilter" style="max-width:260px"></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Request</th><th>Client</th><th>Address</th><th>Submission</th><th>Property</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="requestRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-section="invoices">
+        <div class="card pad">
+          <div class="section-head">
+            <div>
+              <h3>Invoices</h3>
+              <p>View, download, and check payment status.</p>
+            </div>
+          </div>
+          <div id="invoiceList" class="grid"></div>
+        </div>
+      </section>
+
+      <section class="section" data-section="profile">
+        <div class="card pad">
+          <div class="section-head">
+            <div>
+              <h3>Company Profile</h3>
+              <p>Manage company, billing, and login details.</p>
+            </div>
+            <button class="btn" onclick="ELS.toast('Company profile saved in preview mode.')">Save Changes</button>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Company name</label><input value="GreenKey Makelaars" /></div>
+            <div class="field"><label>Contact person</label><input value="Emma Vermeer" /></div>
+            <div class="field"><label>Phone number</label><input value="+31 20 444 1212" /></div>
+            <div class="field"><label>Email address</label><input value="partners@greenkey.nl" /></div>
+            <div class="field full"><label>Billing information</label><textarea rows="4">GreenKey Makelaars B.V.
+Keizersgracht 120, Amsterdam
+VAT: NL123456789B01</textarea></div>
+            <div class="field"><label>Password</label><input type="password" value="password-preview" /></div>
+            <div class="field"><label>Two-factor authentication</label><select><option>Planned future option</option><option>Enabled</option><option>Disabled</option></select></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Request details</h3>
+        <p id="modalSubtitle"></p>
+      </div>
+      <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+  <script src="assets/portal-config.js"></script>
+  <script src="assets/user-app.js"></script>
+  <script>ELS.setupUserPortal();</script>
+</body>
+</html>
